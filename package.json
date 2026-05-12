@@ -1,0 +1,29 @@
+{
+  "name": "ruff-browser",
+  "displayName": "Ruff Rule Browser",
+  "description": "Registers a Quick Fix to open Ruff rule links from linter errors right inside your editor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PowerPCFan/ruff-browser.git"
+  },
+  "publisher": "PowerPCFan",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onLanguage:python", "onCommand:ruffbrowser.openLink"],
+  "contributes": {},
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "package": "npm run compile && npx @vscode/vsce package",
+    "cleanup": "bash -c 'read -rp \"Would you like to remove out/ and all .vsix files? (y/n) \" yn && [[ $yn =~ ^[Yy]$ ]] && rm -rf out/ ./*.vsix || echo \"Aborted.\"'"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0"
+  }
+}
